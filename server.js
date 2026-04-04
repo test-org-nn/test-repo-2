@@ -12,7 +12,7 @@ const pool = new Pool({
 app.post("/login", async (req, res) => {
   const { username, password } = req.body;
   //add query logic here!!
-  const query = ``;
+  const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;
 
   try {
     const result = await pool.query(query);
